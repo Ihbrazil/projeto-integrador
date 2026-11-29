@@ -171,7 +171,9 @@ export default function Home() {
           />
         ))}
       </div>
-      <p className="mt-4">Ver mais</p>
+      <Link to="/all-products">
+        <p className="mt-4">Ver todos os produtos</p>
+      </Link>
     </UserTemplate>
   );
 }

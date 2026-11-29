@@ -1,6 +1,7 @@
 import './styles.css';
 import Home from './pages/home';
 import ListRecentsProducts from './pages/list-recents-products';
+import ListAllProducts from './pages/list-all-products';
 import Details from './pages/details';
 import SearchResult from './pages/search-result';
 import NotFound from './pages/not-found';
@@ -24,6 +25,10 @@ export default function App() {
     {
       path: '/all-recents-products',
       element: <ListRecentsProducts />
+    },
+    {
+      path: '/all-products',
+      element: <ListAllProducts />
     },
     {
       path: '/products/details',
