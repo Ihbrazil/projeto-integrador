@@ -16,6 +16,7 @@ import CardProduct from '../../components/card-product';
 import { getApiRecentsProducts, getApiRecommendedsProducts } from './services'; 
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
+import ListLoading from '../../components/list-loading';
 
 
 const itemsCategory = [
@@ -62,17 +63,23 @@ export default function Home() {
   const [recentsProducts, setRecentsProducts] = useState<Product[]>([]);
   const [recommendedsProducts, setRecommendedsProducts] = useState<Product[]>([]);
 
+  const[isLoadingRecentsProducts, setIsLoadingRecentsProducts] = useState(false);
+  const[isLoadingRecommendedsProducts, setIsLoadingRecommendedsProducts] = useState(false);
+
   async function getRecentsProducts() {
+    setIsLoadingRecentsProducts(true);
     try {
       const response = await getApiRecentsProducts();
 
       setRecentsProducts(response.data);
     } catch (error) {
       alert("Houve um erro ao buscar os produtos recentes");
-    }
+    } 
+    setIsLoadingRecentsProducts(false);
   }
 
   async function getRecommendedsProducts() {
+    setIsLoadingRecommendedsProducts(true);
     try {
       const response = await getApiRecommendedsProducts();
 
@@ -80,6 +87,7 @@ export default function Home() {
     } catch (error) {
       alert("Houve um erro ao buscar os produtos recomendados");
     }
+    setIsLoadingRecommendedsProducts(false);
   }
 
   useEffect(() => {
@@ -117,6 +125,7 @@ export default function Home() {
       </div>
 
       <h2 className="mt-[50px]">Itens recentes</h2>
+      {isLoadingRecentsProducts && <ListLoading />}
       <div className="flex flex-wrap">
         {recentsProducts.map((product) => (
           <CardProduct
@@ -149,6 +158,7 @@ export default function Home() {
       </div>
 
       <h2 className="mt-[50px]">Anúncios</h2>
+      {isLoadingRecommendedsProducts && <ListLoading />}
       <div className="flex flex-wrap">
         {recommendedsProducts.map((product) => (
           <CardProduct

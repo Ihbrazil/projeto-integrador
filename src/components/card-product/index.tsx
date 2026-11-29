@@ -1,4 +1,6 @@
-import img_product from "../../assets/product.png";
+{/*import img_product from "../../assets/product.png";
+*/}
+
 import { useNavigate } from "react-router-dom";
 
 import type { CardProps } from "./types";
@@ -8,13 +10,15 @@ export  default function CardProduct(props: CardProps) {
     const navigate = useNavigate();
   
     return (
-    <button onClick={() => navigate("/details")} className="shadow-md rounded-md p-10 flex flex-col justify-center items-center">
-      <h1 className="text-center">{props.name}</h1>
+      <button
+        onClick={() => navigate("/details")}
+        className="shadow-md w-[260px] rounded-md p-10 flex flex-col justify-center items-center">
+        <h1 className="text-center">{props.name}</h1>
 
-      <img src={props.img} className="w-[100px] mt-2" />
+        <img src={props.img} className="w-[100px] mt-2" />
 
-      <p className="w-full mt-3">{props.manufacturer}</p>
-      <p className="w-full text-[25px]">R$ {props.price}</p>
-    </button>
+        <p className="w-full mt-3">{props.manufacturer}</p>
+        <p className="w-full text-[25px]">R$ {props.price}</p>
+      </button>
   );
 }
