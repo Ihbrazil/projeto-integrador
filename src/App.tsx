@@ -1,6 +1,6 @@
 import './styles.css';
 import Home from './pages/home';
-import ListProducts from './pages/list-products';
+import ListRecentsProducts from './pages/list-recents-products';
 import Details from './pages/details';
 import SearchResult from './pages/search-result';
 import NotFound from './pages/not-found';
@@ -22,15 +22,15 @@ export default function App() {
       element: <Home />  
     },
     {
-      path: '/products',
-      element: <ListProducts />
+      path: '/all-recents-products',
+      element: <ListRecentsProducts />
     },
     {
-      path: '/details',
+      path: '/products/details',
       element: <Details />
     },
     {
-      path: '/search-result',
+      path: '/products/search',
       element: <SearchResult />
     },
     {

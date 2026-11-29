@@ -12,7 +12,8 @@ export  default function CardProduct(props: CardProps) {
     return (
       <button
         onClick={() => navigate("/details")}
-        className="shadow-md w-[260px] rounded-md p-10 flex flex-col justify-center items-center">
+        className="shadow-md mx-2 w-[260px] rounded-md p-10 flex flex-col justify-center items-center"
+      >
         <h1 className="text-center">{props.name}</h1>
 
         <img src={props.img} className="w-[100px] mt-2" />

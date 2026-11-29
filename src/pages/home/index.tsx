@@ -11,13 +11,12 @@ import carosel1 from '../../assets/carousel-1.png';
 import carosel2 from '../../assets/carousel-2.png';
 import carosel3 from '../../assets/carousel-3.png';
 
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import CardProduct from '../../components/card-product';
 import { getApiRecentsProducts, getApiRecommendedsProducts } from './services'; 
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
 import ListLoading from '../../components/list-loading';
-
 
 const itemsCategory = [
   {
@@ -137,7 +136,9 @@ export default function Home() {
           />
         ))}
       </div>
-      <p className="mt-4">Ver mais</p>
+      <Link to="/all-recents-products">
+        <p className="mt-4">Ver todos os produtos recentes</p>
+      </Link>
 
       <div className="bg-primary p-10 rounded-lg mt-[50px]">
         <h2 className="text-white text-[20px] mb-5">Categorias</h2>
