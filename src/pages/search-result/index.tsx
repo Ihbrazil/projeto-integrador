@@ -1,9 +1,53 @@
+import CardProduct from '../../components/card-product';
 import UserTemplate from '../../templates/user-template';
+import { useParams } from 'react-router-dom';
 
-export default function SearchResult() {
+import { getApiProductsbyName } from './services';
+import { useEffect, useState } from 'react';
+import type { Product } from '../home/types';
+import ListLoading from '../../components/list-loading';
+
+
+export default function SearchProducts() {
+  const params = useParams();
+
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [isLoadingProducts, setIsLoadingProducts] = useState(false);
+
+  const nameProduct = params?.product;
+
+  async function getProductsByName() {
+    setIsLoadingProducts(true);
+    try {
+      const response = await getApiProductsbyName(nameProduct ?? '');
+      setAllProducts(response.data);
+    } catch (error) {
+      console.error('Erro ao buscar produtos por nome');
+    }
+    setIsLoadingProducts(false);
+  }
+
+  useEffect(() => {
+    getProductsByName();
+  }, []);
+  
   return (
     <UserTemplate>
-      <h1>Hello Search Result Page</h1>
+      <h1>Resultado da busca</h1>
+      {isLoadingProducts && <ListLoading />}
+      <div className="grid grid-4 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
+        {allProducts.map((product) => (
+        <CardProduct
+          key={product._id}
+          name={product.name}
+          img={product.url1}
+          manufacturer={product.manufacturer}
+          price={product.price}
+        />
+        ))}
+      </div>
+
+      <p>Total: {allProducts.length} itens</p>
     </UserTemplate>
   );
 }
