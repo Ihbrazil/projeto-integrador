@@ -62,6 +62,8 @@ export default function Home() {
   const [recentsProducts, setRecentsProducts] = useState<Product[]>([]);
   const [recommendedsProducts, setRecommendedsProducts] = useState<Product[]>([]);
 
+  const [inputSearch, setInputSearch] = useState('');
+
   const[isLoadingRecentsProducts, setIsLoadingRecentsProducts] = useState(false);
   const[isLoadingRecommendedsProducts, setIsLoadingRecommendedsProducts] = useState(false);
 
@@ -102,13 +104,13 @@ export default function Home() {
       <div className="max-w-[70%] self-center">
         <Carousel showThumbs={false}>
           <div>
-            <img src={carosel1} alt="Banner 1" />
+            <img src={carosel1} />
           </div>
           <div>
-            <img src={carosel2} alt="Banner 2" />
+            <img src={carosel2} />
           </div>
           <div>
-            <img src={carosel3} alt="Banner 3" />
+            <img src={carosel3} />
           </div>
         </Carousel>
       </div>
@@ -117,9 +119,12 @@ export default function Home() {
         <input
           className="flex-1 h-full p-3"
           placeholder="Estou buscando por..."
+          onChange={(event) => setInputSearch(event.target.value)}
         />
-        <button onClick={() => navigate("/search-result")} className="px-4">
-          <IoSearch size={30} />
+        <button
+          onClick={() => navigate(`/products/search/${inputSearch}`)}
+          className="px-4">
+            <IoSearch size={30} />
         </button>
       </div>
 
