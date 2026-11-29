@@ -1,17 +1,22 @@
 import UserTemplate from '../../templates/user-template';
-import CardProduct from '../../components/card-product';
+
 import { LuGamepad2 } from "react-icons/lu";
 import { GiClothes } from "react-icons/gi";
 import { AiFillCar, AiOutlineGift, AiOutlineSync } from 'react-icons/ai';
 import { FaTools } from 'react-icons/fa';
 import { IoFastFoodOutline, IoSearch } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
 
 import { Carousel } from 'react-responsive-carousel';
-
 import carosel1 from '../../assets/carousel-1.png';
 import carosel2 from '../../assets/carousel-2.png';
 import carosel3 from '../../assets/carousel-3.png';
+
+import { useNavigate } from 'react-router-dom';
+import CardProduct from '../../components/card-product';
+import { getApiRecentsProducts, getApiRecommendedsProducts } from './services'; 
+import { useEffect, useState } from 'react';
+import type { Product } from './types';
+
 
 const itemsCategory = [
   {
@@ -52,8 +57,38 @@ const itemsCategory = [
 ];
 
 export default function Home() {
-  
   const navigate = useNavigate();
+
+  const [recentsProducts, setRecentsProducts] = useState<Product[]>([]);
+  const [recommendedsProducts, setRecommendedsProducts] = useState<Product[]>([]);
+
+  async function getRecentsProducts() {
+    try {
+      const response = await getApiRecentsProducts();
+
+      setRecentsProducts(response.data);
+    } catch (error) {
+      alert("Houve um erro ao buscar os produtos recentes");
+    }
+  }
+
+  async function getRecommendedsProducts() {
+    try {
+      const response = await getApiRecommendedsProducts();
+
+      setRecommendedsProducts(response.data);
+    } catch (error) {
+      alert("Houve um erro ao buscar os produtos recomendados");
+    }
+  }
+
+  useEffect(() => {
+    getRecentsProducts();
+  }, []);
+
+  useEffect(() => {
+    getRecommendedsProducts();
+  }, []);
 
   return (
     <UserTemplate>
@@ -83,22 +118,24 @@ export default function Home() {
 
       <h2 className="mt-[50px]">Itens recentes</h2>
       <div className="flex flex-wrap">
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
+        {recentsProducts.map((product) => (
+          <CardProduct
+            key={product._id}
+            name={product.name}
+            img={product.url1}
+            manufacturer={product.manufacturer}
+            price={product.price}
+          />
+        ))}
       </div>
       <p className="mt-4">Ver mais</p>
 
       <div className="bg-primary p-10 rounded-lg mt-[50px]">
         <h2 className="text-white text-[20px] mb-5">Categorias</h2>
         <div className="flex justify-between px-[10px]">
-          {itemsCategory.map((category) => (
+          {itemsCategory.map((category, index) => (
             <button
+              key={index}
               onClick={() => navigate("/products/search")}
               className="flex flex-col justify-center items-center"
             >
@@ -113,14 +150,15 @@ export default function Home() {
 
       <h2 className="mt-[50px]">Anúncios</h2>
       <div className="flex flex-wrap">
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
+        {recommendedsProducts.map((product) => (
+          <CardProduct
+            key={product._id}
+            name={product.name}
+            price={product.price}
+            manufacturer={product.manufacturer}
+            img={product.url1}
+          />
+        ))}
       </div>
       <p className="mt-4">Ver mais</p>
     </UserTemplate>
