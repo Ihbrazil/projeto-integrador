@@ -38,6 +38,7 @@ export default function SearchProducts() {
       <div className="grid grid-4 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
         {allProducts.map((product) => (
         <CardProduct
+          id={product._id}
           key={product._id}
           name={product.name}
           img={product.url1}

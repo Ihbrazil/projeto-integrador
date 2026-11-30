@@ -1,5 +1,6 @@
 export type Product = {
-  _id: string;
+  id: number;
+  _id: number;
   name: string;
   manufacturer: string;
   category: string;

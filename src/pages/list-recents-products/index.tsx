@@ -34,6 +34,7 @@ export default function ListRecentsProducts() {
         {allProducts.map((product) => (
             <CardProduct
               key={product._id}
+              id={product._id}
               name={product.name}
               img={product.url1}
               manufacturer={product.manufacturer}

@@ -8,6 +8,7 @@ import ListLoading from '../../components/list-loading';
 export default function ListAllProducts() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoadingRecents, setIsLoadingRecents] = useState(false);
+  const [isLoadingOrdered, setIsLoadingOrdered] = useState(false);
 
   async function getAllProducts() {
     setIsLoadingRecents(true);
@@ -24,7 +25,7 @@ export default function ListAllProducts() {
 
   async function getAllOrderProducts(typeOrder: 'ascending' | 'descending') {
     setAllProducts([]);
-    setIsLoadingRecents(true);
+    setIsLoadingOrdered(true);
     try {
       const response = await getApiAllProductsOrdered(typeOrder);
       setAllProducts(response.data);
@@ -66,7 +67,7 @@ export default function ListAllProducts() {
           allProducts.map((product) => (
             <CardProduct
               key={product._id}
-              
+              id={product._id}
               name={product.name}
               img={product.url1}
               manufacturer={product.manufacturer}

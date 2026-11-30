@@ -1,25 +1,50 @@
 import UserTemplate from '../../templates/user-template';
+import { getApiDetailsProducts } from './services';
+import type { Product } from '../home/types';
+
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
+
+{/*
 import carosel1 from '../../assets/carousel-1.png';
 import carosel2 from '../../assets/carousel-2.png';
 import carosel3 from '../../assets/carousel-3.png';
+*/}
+
+import { useParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 
 export default function Details() {
+
+  const params = useParams();
+  const id = params?.id;
+
+  const [product, setProduct] = useState<Product>({} as Product);
+
+  async function getDetailsProduct() {
+    try {
+      const response = await getApiDetailsProducts(id ?? '');
+      setProduct(response.data);
+    } catch (error) {
+      alert('Erro ao buscar dados do produto');
+    }
+  }
+
+  useEffect(() => {
+    getDetailsProduct();
+  }, []);
+
   return (
     <UserTemplate>
-      <p className="text-[30px]">Echo Dot 8ª Geração</p>
+      <p className="text-[30px]">{product.name}</p>
       <div className=" flex mt-10 gap-10 justify-center">
         <div className="w-[40%]">
           <Carousel showThumbs={false}>
             <div>
-              <img src={carosel1} alt="Banner 1" />
+              <img src={product.url1} alt="Banner 1" />
             </div>
             <div>
-              <img src={carosel2} alt="Banner 2" />
-            </div>
-            <div>
-              <img src={carosel3} alt="Banner 3" />
+              <img src={product.url2} alt="Banner 2" />
             </div>
           </Carousel>
         </div>
@@ -31,20 +56,17 @@ export default function Details() {
             <p>Telefone: (11) 98765-4321</p>
           </div>
           <div className="shadow-sm mt-4 bg-white px-10 py-2">
-            <p className="text-[30px]">R$ 799,00</p>
+            <p className="text-[30px]">R$ [{product.price}]</p>
           </div>
         </div>
       </div>
 
-      <h3 className="mt-10 text-[20px]">Descrição do produto</h3>
-      <div className="mt-3">
-        <p>
-          O Echo Dot 8ª Geração é um dispositivo inteligente com Alexa, que permite controlar sua casa inteligente, ouvir música, obter informações e muito mais, tudo com comandos de voz.
-        </p>
-        <p>
-          Compatível com dispositivos inteligentes, controle por voz e integração com serviços de música.
-        </p>
-      </div>
+      <h3 className="mt-10 text-[20px]">Detalhes do produto</h3>
+
+      <div
+        className="mt-3"
+        dangerouslySetInnerHTML={{ __html: product.description }}
+      ></div>
    </UserTemplate>
   );
 }
