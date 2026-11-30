@@ -4,6 +4,7 @@ import UserTemplate from '../../templates/user-template';
 import { getApiAllProductsRecents } from './services';
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
+import { toast } from 'react-toastify';
 
 export default function ListRecentsProducts() {
   
@@ -17,7 +18,7 @@ export default function ListRecentsProducts() {
       const response = await getApiAllProductsRecents();
       setAllProducts(response.data);
     } catch (error) {
-      alert("Houve um erro ao buscar todosos produtos recentes");
+      toast.error("Houve um erro ao buscar todos os produtos recentes", { toastId: 'all-recents-error' });
     }
     setIsLoadingRecents(false);
   }

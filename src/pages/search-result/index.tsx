@@ -6,6 +6,7 @@ import { getApiProductsbyName } from './services';
 import { useEffect, useState } from 'react';
 import type { Product } from '../home/types';
 import ListLoading from '../../components/list-loading';
+import { toast } from 'react-toastify';
 
 
 export default function SearchProducts() {
@@ -23,6 +24,7 @@ export default function SearchProducts() {
       setAllProducts(response.data);
     } catch (error) {
       console.error('Erro ao buscar produtos por nome');
+      toast.error('Erro ao buscar produtos por nome', { toastId: 'search-products-error' });
     }
     setIsLoadingProducts(false);
   }

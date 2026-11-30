@@ -17,6 +17,7 @@ import { getApiRecentsProducts, getApiRecommendedsProducts } from './services';
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
 import ListLoading from '../../components/list-loading';
+import { toast } from 'react-toastify';
 
 const itemsCategory = [
   {
@@ -74,7 +75,7 @@ export default function Home() {
 
       setRecentsProducts(response.data);
     } catch (error) {
-      alert("Houve um erro ao buscar os produtos recentes");
+      toast.error("Houve um erro ao buscar os produtos recentes", { toastId: 'home-recents-error' });
     } 
     setIsLoadingRecentsProducts(false);
   }
@@ -86,7 +87,7 @@ export default function Home() {
 
       setRecommendedsProducts(response.data);
     } catch (error) {
-      alert("Houve um erro ao buscar os produtos recomendados");
+      toast.error("Houve um erro ao buscar os produtos recomendados", { toastId: 'home-recommended-error' });
     }
     setIsLoadingRecommendedsProducts(false);
   }

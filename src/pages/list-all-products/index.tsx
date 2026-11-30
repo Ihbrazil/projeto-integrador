@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { getApiAllProducts, getApiAllProductsOrdered } from './services';
 import type { Product } from './types';
 import ListLoading from '../../components/list-loading';
+import { toast } from 'react-toastify';
 
 export default function ListAllProducts() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
@@ -17,7 +18,7 @@ export default function ListAllProducts() {
 
       setAllProducts(response.data);
     } catch (error) {
-      alert("Houve um erro ao buscar os produtos recentes");
+      toast.error("Houve um erro ao buscar os produtos recentes", { toastId: 'all-products-error' });
     } finally {
       setIsLoadingRecents(false);
     }
@@ -30,7 +31,7 @@ export default function ListAllProducts() {
       const response = await getApiAllProductsOrdered(typeOrder);
       setAllProducts(response.data);
     } catch (error) {
-      alert("Houve um erro ao buscar os produtos ordenados");
+      toast.error("Houve um erro ao buscar os produtos ordenados", { toastId: 'ordered-products-error' });
     } finally {
       setIsLoadingRecents(false);
     }

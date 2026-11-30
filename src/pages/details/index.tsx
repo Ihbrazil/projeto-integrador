@@ -13,6 +13,7 @@ import carosel3 from '../../assets/carousel-3.png';
 
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
 
 export default function Details() {
 
@@ -26,7 +27,7 @@ export default function Details() {
       const response = await getApiDetailsProducts(id ?? '');
       setProduct(response.data);
     } catch (error) {
-      alert('Erro ao buscar dados do produto');
+      toast.error('Erro ao buscar dados do produto', { toastId: 'product-details-error' });
     }
   }
 

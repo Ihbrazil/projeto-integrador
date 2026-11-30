@@ -2,6 +2,7 @@ import UserTemplate from '../../templates/user-template';
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { toast } from 'react-toastify';
 
 type ContactForm = {
   name: string;
@@ -25,7 +26,7 @@ export default function Contact() {
       });
 
   function enviar() {
-    alert("Mensagem não enviada. Formulário ainda não disponível!");
+    toast.info("Mensagem não enviada. Formulário ainda não disponível!", { toastId: 'contact-form-info' });
   }
 
   return (

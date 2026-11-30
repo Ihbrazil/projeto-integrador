@@ -15,6 +15,7 @@ Aplicação Front-end desenvolvida com ReactJS e TypeScript como parte da discip
 - ReactJS
 - TypeScript
 - React Router
+- React Toastify
 - Tailwind CSS
 - Vite
 
@@ -24,7 +25,7 @@ Aplicação Front-end desenvolvida com ReactJS e TypeScript como parte da discip
 - Autenticação de usuários
 - Rotas públicas e privadas
 - Controle de acesso por perfil
-- Tratamento de erros e loading
+- Tratamento de erros de requisição com notificações toast e indicadores de carregamento
 - Componentes e serviços reutilizáveis
 
 ## 🎯 Objetivo

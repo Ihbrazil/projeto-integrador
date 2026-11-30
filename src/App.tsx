@@ -13,6 +13,8 @@ import Dashboard from './pages/dashboard';
 import UserProducts from './pages/user-products';
 import FormProduct from './pages/form-product';
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
@@ -72,6 +74,9 @@ export default function App() {
     }
   ]);
   return (
-    <RouterProvider router={router} />
+    <>
+      <RouterProvider router={router} />
+      <ToastContainer position="top-right" />
+    </>
   );
 }
