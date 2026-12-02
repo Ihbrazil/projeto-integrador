@@ -1,25 +1,25 @@
 import AuthTemplate from '../../templates/auth-template';
 import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import type { RegisterForm } from './types';
 
-type RegisterForm = {
-  name: string;
-  email: string;
-  phone: string;
-  city: string;
-  state: string;
-  password: string;
-};
+
+
+import { registerUser } from './services';
 
 const schemaValidation = Yup.object().shape({
-  name: Yup.string().required('O campo nome é obrigatório'),
-  email: Yup.string().email('Digite um e-mail válido').required('O campo e-mail é obrigatório'),
-  phone: Yup.string().required('O campo telefone é obrigatório'),
-  city: Yup.string().required('O campo cidade é obrigatório'),
-  state: Yup.string().required('O campo estado é obrigatório'),
-  password: Yup.string().min(6, 'Senha deve ter no mínimo 6 caracteres').required('O campo senha é obrigatório'),
+  name: Yup.string().required('O campo é obrigatório'),
+  email: Yup.string()
+    .email('Digite um e-mail válido')
+    .required('O campo é obrigatório'),
+  phone: Yup.string().required('O campo é obrigatório'),
+  city: Yup.string().required('O campo é obrigatório'),
+  state: Yup.string().required('O campo é obrigatório'),
+  password: Yup.string()
+    .min(4, 'Senha precisa ter  4 caracteres')
+    .required('O campo é obrigatório'),
 });
 
 export default function Register() {
@@ -28,13 +28,19 @@ export default function Register() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm<RegisterForm>({
-    resolver: yupResolver(schemaValidation),
-  });
+  } = useForm<RegisterForm>({ resolver: yupResolver(schemaValidation) });
 
-  function createUser(values: RegisterForm) {
-    console.log(values);
+  async function createUser(values: RegisterForm) {
+    try {
+        const response = await registerUser(values);
+        console.log(response.data);
+        reset();
+        alert('Usuário cadastrado com sucesso');
+    } catch (error) {
+        alert('Não foi possível fazer login. Tente mais tarde.');
+    }
   }
 
   return (
@@ -103,15 +109,15 @@ export default function Register() {
 
             <button className="mt-4 bg-primary w-full h-[40px] text-white" type="submit"
             >
-                Entrar
+                Cadastrar
             </button>
 
             <div className="flex justify-center items-center">
                 <button
                     className="mt-4 self-center"
-                    onClick={() => navigate("/register")}
+                    onClick={() => navigate("/login")}
                 >  
-                    Cadastre-se
+                    Entrar
                 </button>
             </div>
         </form>
