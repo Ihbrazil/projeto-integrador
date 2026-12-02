@@ -26,7 +26,7 @@ export default function HeaderAdmin() {
         </li>
         <li>
             <button
-              onClick={() => navigate("#")}
+              onClick={() => navigate("/my-products")}
               className="bg-white
               px-8 py-2 rounded-md transition-all text-secondary"
             >

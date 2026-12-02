@@ -2,10 +2,31 @@ import CardProductAdmin from '../../components/card-product-admin';
 import AdminTemplate from '../../templates/user-template';
 import { useNavigate } from 'react-router-dom';
 
-export default function UserProducts() {
+import { getApiMyProducts } from './services';
+import { useAuthSessionStore } from '../../hooks/use-auth-session';
+import { useEffect, useState } from 'react';
+import type { Product } from './types';
 
+export default function UserProducts() {
   const navigate = useNavigate();
 
+  const { token } = useAuthSessionStore();
+
+  const [myProducts, setMyProducts] = useState<Product[]>([]);
+
+  async function getMyProducts() {
+    try {
+      const response = await getApiMyProducts(token);
+      setMyProducts(response.data);
+    } catch (error) {
+      alert('Erro ao buscar produtos do usuário');
+    }
+  }
+
+  useEffect(() => {
+    getMyProducts();
+  }, []);
+  
   return (
     <AdminTemplate>
         <div className="flex justify-between items-center">
@@ -19,12 +40,17 @@ export default function UserProducts() {
         </div>
       
       <div className="grid grid-4 lg-grid-cols-6 md-grid-cols-3 sm:grid-cols-2">
-        {Array.from({ length: 14 }).map(() => (
-        <CardProductAdmin />
+        {myProducts.map((product) => (
+        <CardProductAdmin
+          id={product._id}
+          img={product.url1}
+          name={product.name}
+          manufacturer={product.manufacturer}
+          price={product.price} />
         ))}
       </div>
 
-      <p className="text-right">Total: 4 ítens</p>
+      <p className="text-right">Total: {myProducts.length} ítens</p>
     </AdminTemplate>
   );
 }

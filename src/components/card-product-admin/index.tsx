@@ -3,6 +3,8 @@ import img_product from "../../assets/product.png";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineDelete, AiOutlineEdit } from "react-icons/ai";
 
+import type { CardProps } from "./types";
+
 import Modal from "react-modal";
 
 const customStyles = {
@@ -21,8 +23,7 @@ const customStyles = {
 
 Modal.setAppElement('#root');
 
-export  default function CardProductAdmin() {
-
+export  default function CardProductAdmin( props: CardProps) {
   const [modalIsOpen, setModalIsOpen] = React.useState(false);
 
   const navigate = useNavigate();
@@ -30,16 +31,15 @@ export  default function CardProductAdmin() {
   return (
     <div>
       <button
-        // onClick={() => navigate("/details")}
         className="shadow-md rounded-md p-10 flex flex-col justify-center items-center">
-        <h1 className="text-center">Nome do Produto</h1>
+        <h1 className="text-center">{props.name}</h1>
 
-        <img src={img_product} className="w-[100px] mt-2" />
+        <img src={props.img} className="w-[100px] mt-2" />
 
         <div className="flex items-end flex-row">
           <div>
-            <p className="w-full mt-3">Amazon</p>
-            <p className="w-full text-[25px]">R$ 799,99</p>
+            <p className="w-full mt-3">{props.manufacturer}</p>
+            <p className="w-full text-[25px]">R$ {props.price}</p>
           </div>
 
           <div className="ml-2 flex flex-col gap-1">
