@@ -4,6 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import AuthTemplate from '../../templates/auth-template';
 import { auth } from './services';
+import { useAuthSessionStore } from '../../hooks/use-auth-session';
 
 type LoginForm = {
   email: string;
@@ -16,6 +17,7 @@ const schemaValidation = Yup.object().shape({
 });
 
 export default function Login() {
+  const { setToken } = useAuthSessionStore();
   const navigate = useNavigate();
 
   const {
@@ -27,8 +29,8 @@ export default function Login() {
   async function logar(values: LoginForm) {
     try {
         const response = await auth(values.email, values.password);
+        setToken(response.data?.token);
         navigate("/dashboard");
-      //  console.log(response.data);
     } catch (error) {
         alert('Erro ao logar. Tente novamente.');
     }
