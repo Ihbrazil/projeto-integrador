@@ -1,17 +1,23 @@
-import AdminTemplate from '../../templates/user-template';
-import CardProduct from '../../components/card-product';
+import AdminTemplate from '../../templates/admin-template';
+
 import { LuGamepad2 } from "react-icons/lu";
 import { GiClothes } from "react-icons/gi";
 import { AiFillCar, AiOutlineGift, AiOutlineSync } from 'react-icons/ai';
 import { FaTools } from 'react-icons/fa';
 import { IoFastFoodOutline, IoSearch } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
 
 import { Carousel } from 'react-responsive-carousel';
-
 import carosel1 from '../../assets/carousel-1.png';
 import carosel2 from '../../assets/carousel-2.png';
 import carosel3 from '../../assets/carousel-3.png';
+
+import { Link, useNavigate } from 'react-router-dom';
+import CardProduct from '../../components/card-product';
+import { getApiRecentsProducts, getApiRecommendedsProducts } from './services'; 
+import { useEffect, useState } from 'react';
+import type { Product } from './types';
+import ListLoading from '../../components/list-loading';
+import { toast } from 'react-toastify';
 
 const itemsCategory = [
   {
@@ -52,21 +58,60 @@ const itemsCategory = [
 ];
 
 export default function Dashboard() {
-  
   const navigate = useNavigate();
+
+  const [recentsProducts, setRecentsProducts] = useState<Product[]>([]);
+  const [recommendedsProducts, setRecommendedsProducts] = useState<Product[]>([]);
+
+  const [inputSearch, setInputSearch] = useState('');
+
+  const[isLoadingRecentsProducts, setIsLoadingRecentsProducts] = useState(false);
+  const[isLoadingRecommendedsProducts, setIsLoadingRecommendedsProducts] = useState(false);
+
+  async function getRecentsProducts() {
+    setIsLoadingRecentsProducts(true);
+    try {
+      const response = await getApiRecentsProducts();
+
+      setRecentsProducts(response.data);
+    } catch (error) {
+      toast.error("Houve um erro ao buscar os produtos recentes", { toastId: 'home-recents-error' });
+    } 
+    setIsLoadingRecentsProducts(false);
+  }
+
+  async function getRecommendedsProducts() {
+    setIsLoadingRecommendedsProducts(true);
+    try {
+      const response = await getApiRecommendedsProducts();
+
+      setRecommendedsProducts(response.data);
+    } catch (error) {
+      toast.error("Houve um erro ao buscar os produtos recomendados", { toastId: 'home-recommended-error' });
+    }
+    setIsLoadingRecommendedsProducts(false);
+  }
+
+  useEffect(() => {
+    getRecentsProducts();
+  }, []);
+
+  useEffect(() => {
+    getRecommendedsProducts();
+  }, []);
 
   return (
     <AdminTemplate>
       <div className="max-w-[70%] self-center">
         <Carousel showThumbs={false}>
           <div>
-            <img src={carosel1} alt="Banner 1" />
+            <img src={carosel1} />
           </div>
           <div>
-            <img src={carosel2} alt="Banner 2" />
+            <img src={carosel2} />
           </div>
           <div>
-            <img src={carosel3} alt="Banner 3" />
+            <img src={carosel3} />
           </div>
         </Carousel>
       </div>
@@ -75,30 +120,39 @@ export default function Dashboard() {
         <input
           className="flex-1 h-full p-3"
           placeholder="Estou buscando por..."
+          onChange={(event) => setInputSearch(event.target.value)}
         />
-        <button onClick={() => navigate("/search-result")} className="px-4">
-          <IoSearch size={30} />
+        <button
+          onClick={() => navigate(`/products/search/${inputSearch}`)}
+          className="px-4">
+            <IoSearch size={30} />
         </button>
       </div>
 
       <h2 className="mt-[50px]">Itens recentes</h2>
+      {isLoadingRecentsProducts && <ListLoading />}
       <div className="flex flex-wrap">
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
+        {recentsProducts.map((product) => (
+          <CardProduct
+            key={product._id}
+            id={product._id}
+            name={product.name}
+            img={product.url1}
+            manufacturer={product.manufacturer}
+            price={product.price}
+          />
+        ))}
       </div>
-      <p className="mt-4">Ver mais</p>
+      <Link to="/all-recents-products">
+        <p className="mt-4">Ver todos os produtos recentes</p>
+      </Link>
 
       <div className="bg-primary p-10 rounded-lg mt-[50px]">
         <h2 className="text-white text-[20px] mb-5">Categorias</h2>
         <div className="flex justify-between px-[10px]">
-          {itemsCategory.map((category) => (
+          {itemsCategory.map((category, index) => (
             <button
+              key={index}
               onClick={() => navigate("/products/search")}
               className="flex flex-col justify-center items-center"
             >
@@ -112,17 +166,22 @@ export default function Dashboard() {
       </div>
 
       <h2 className="mt-[50px]">Anúncios</h2>
+      {isLoadingRecommendedsProducts && <ListLoading />}
       <div className="flex flex-wrap">
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
-        <CardProduct />
+        {recommendedsProducts.map((product) => (
+          <CardProduct
+            key={product._id}
+            id={product._id}
+            name={product.name}
+            price={product.price}
+            manufacturer={product.manufacturer}
+            img={product.url1}
+          />
+        ))}
       </div>
-      <p className="mt-4">Ver mais</p>
+      <Link to="/all-products">
+        <p className="mt-4">Ver todos os produtos</p>
+      </Link>
     </AdminTemplate>
   );
 }

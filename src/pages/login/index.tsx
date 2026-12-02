@@ -3,6 +3,7 @@ import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import AuthTemplate from '../../templates/auth-template';
+import { auth } from './services';
 
 type LoginForm = {
   email: string;
@@ -21,12 +22,16 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors },
-    } = useForm<LoginForm>({
-      resolver: yupResolver(schemaValidation),
-    });
+    } = useForm<LoginForm>({ resolver: yupResolver(schemaValidation) });
 
-  function logar() {
-    navigate("/dashboard");
+  async function logar(values: LoginForm) {
+    try {
+        const response = await auth(values.email, values.password);
+        navigate("/dashboard");
+      //  console.log(response.data);
+    } catch (error) {
+        alert('Erro ao logar. Tente novamente.');
+    }
   }
 
   return (
