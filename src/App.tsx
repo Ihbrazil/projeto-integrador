@@ -12,6 +12,7 @@ import Register from './pages/register';
 import Dashboard from './pages/dashboard';
 import UserProducts from './pages/user-products';
 import FormProduct from './pages/form-product';
+import FormProductEdit from './pages/form-product-edit';
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -67,6 +68,10 @@ export default function App() {
     {
       path: '/form-product',
       element: <FormProduct />
+    },
+    {
+      path: '/form-product-edit/:id',
+      element: <FormProductEdit />
     },
     {
       path: '*',

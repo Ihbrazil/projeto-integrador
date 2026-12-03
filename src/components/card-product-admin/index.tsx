@@ -59,7 +59,7 @@ export default function CardProductAdmin( props: CardProps) {
           </div>
 
           <div className="ml-2 flex flex-col gap-1">
-            <button onClick={() => navigate("/form-product")}>
+            <button onClick={() => navigate(`/form-product-edit/${props.id}`)}>
               <AiOutlineEdit size={25} />
             </button>
 
