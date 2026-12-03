@@ -42,11 +42,14 @@ export default function UserProducts() {
       <div className="grid grid-4 lg-grid-cols-6 md-grid-cols-3 sm:grid-cols-2">
         {myProducts.map((product) => (
         <CardProductAdmin
+          key={product._id}
           id={product._id}
           img={product.url1}
           name={product.name}
           manufacturer={product.manufacturer}
-          price={product.price} />
+          price={product.price}
+          setMyProducts={setMyProducts}
+        />
         ))}
       </div>
 

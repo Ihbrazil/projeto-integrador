@@ -1,11 +1,14 @@
 import React from "react";
-import img_product from "../../assets/product.png";
+// import img_product from "../../assets/product.png";
+import { removeApiProduct } from "./services";
+import { getApiMyProducts } from "../../pages/user-products/services";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineDelete, AiOutlineEdit } from "react-icons/ai";
 
 import type { CardProps } from "./types";
 
 import Modal from "react-modal";
+import { useAuthSessionStore } from "../../hooks/use-auth-session";
 
 const customStyles = {
   overlay: {
@@ -23,10 +26,23 @@ const customStyles = {
 
 Modal.setAppElement('#root');
 
-export  default function CardProductAdmin( props: CardProps) {
+export default function CardProductAdmin( props: CardProps) {
+  const {token} = useAuthSessionStore();
   const [modalIsOpen, setModalIsOpen] = React.useState(false);
 
   const navigate = useNavigate();
+
+  async function removeProduct() {
+    try {
+      await removeApiProduct(props.id, token);
+      const response = await getApiMyProducts(token);
+      props.setMyProducts(response.data);
+      alert("Produto foi removido com sucesso");
+      setModalIsOpen(false);
+    } catch (error) {
+      alert("Erro ao remover produto");
+    }
+  }
   
   return (
     <div>
@@ -64,6 +80,7 @@ export  default function CardProductAdmin( props: CardProps) {
         <p className="mb-4">Deseja realmente excluir este produto?</p>
         <div className="flex justify-end gap-4 mt-4">
           <button
+            onClick={removeProduct}
             className="bg-primary text-white px-8 py-2 rounded-lg"
           >
             Sim
