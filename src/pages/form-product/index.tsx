@@ -1,20 +1,14 @@
 import AdminTemplate from '../../templates/admin-template';
-import { useForm } from 'react-hook-form';
-import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import RichTextEditor from '../../components/rich-text-editor';
 
-type FormProduct = {
-  name: string;
-  manufacturer: string;
-  category: string;
-  price: string;
-  url1: string;
-  url2: string;
-  description: string;
-};
+import type { FormProduct } from './types';
+import { useAuthSessionStore }  from '../../hooks/use-auth-session';
+import { saveApiProduct } from './services';
+
 
 const schemaValidation = Yup.object().shape({
   name: Yup.string().required('O campo nome é obrigatório'),
@@ -27,18 +21,29 @@ const schemaValidation = Yup.object().shape({
 });
 
 export default function FormProduct() {
-  const [value, setValue] = useState('');
+  const {token} = useAuthSessionStore();
+
+  async function saveProduct(values: FormProduct) {
+    
+    try {
+      await saveApiProduct( values, token);
+      alert('Produto cadastrado com sucesso');
+    } catch (error) {
+      alert('Erro ao cadastrar produto');
+    }
+  }
 
   const {
     register,
+    control,
+    handleSubmit,
     formState: { errors },
-  } = useForm<FormProduct>({
-    resolver: yupResolver(schemaValidation),
+  } = useForm<FormProduct>({ resolver: yupResolver(schemaValidation),
   });
 
   return (
     <AdminTemplate>
-      <form>
+      <form onSubmit={handleSubmit(saveProduct)}>
         <h1 className="text-[25px] mb-4">
           Novo Produto
         </h1>
@@ -81,9 +86,8 @@ export default function FormProduct() {
               defaultValue=""
             >
               <option value="" disabled>
-                Selecione uma Categoria
+                Selecione uma opção
               </option>
-
               <option value="jogos">Jogos</option>
               <option value="roupas">Roupas</option>
               <option value="veiculos">Veículos</option>
@@ -142,10 +146,18 @@ export default function FormProduct() {
         </div>
 
         <div className="mt-4 mb-10">
-          <RichTextEditor
-            value={value}
-            onChange={setValue}
+          <Controller
+            name="description"
+            control={control}
+            defaultValue=""
+            render={({ field }) => (
+              <RichTextEditor
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
           />
+
           {errors.description && (
             <span className="text-red-600">
               {errors.description.message}
@@ -158,7 +170,7 @@ export default function FormProduct() {
             type="submit"
             className="bg-primary text-white px-8 py-2 rounded-lg"
           >
-            Sim
+            Salvar
           </button>
 
           <button
@@ -166,7 +178,7 @@ export default function FormProduct() {
             onClick={() => alert(false)}
             className="bg-white text-primary border border-primary px-8 py-2 rounded-lg"
           >
-            Não
+            Cancelar
           </button>
         </div>
       </form>
