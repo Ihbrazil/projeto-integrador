@@ -33,7 +33,7 @@ export default function ListAllProducts() {
     } catch (error) {
       toast.error("Houve um erro ao buscar os produtos ordenados", { toastId: 'ordered-products-error' });
     } finally {
-      setIsLoadingRecents(false);
+      setIsLoadingOrdered(false);
     }
   }
 
@@ -62,7 +62,7 @@ export default function ListAllProducts() {
           </button>
         </p>
       </div>
-      {isLoadingRecents && <ListLoading />}
+      {(isLoadingRecents || isLoadingOrdered) && <ListLoading />}
       <div className="grid grid-4 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
         {
           allProducts.map((product) => (
