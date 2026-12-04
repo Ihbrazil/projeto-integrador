@@ -1,6 +1,7 @@
 import UserTemplate from '../../templates/user-template';
 import { getApiDetailsProducts } from './services';
-import type { Product } from '../home/types';
+import type { Product } from './types';
+import { formatPrice } from '../../utils/format-price';
 
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
@@ -52,12 +53,16 @@ export default function Details() {
         <div>
           <div className="shadow-sm bg-white px-10 py-2">
             <p>Informações do vendedor</p>
-            <p>Nome: João da Silva</p>
-            <p>Email: joao.silva@example.com</p>
-            <p>Telefone: (11) 98765-4321</p>
+            <p>{`${product.user?.name || ''}`}</p>
+            <p>
+              {`${product.user?.city || ''}`}, {`${product.user?.state || ''}`}
+            </p>
+            <p>{`${product.user?.email || ''}`}</p>
+            <p>{`${product.user?.phone || ''}`}</p>
+            
           </div>
           <div className="shadow-sm mt-4 bg-white px-10 py-2">
-            <p className="text-[30px]">R$ [{product.price}]</p>
+            <p className="text-[30px]">{formatPrice(product.price)}</p>
           </div>
         </div>
       </div>

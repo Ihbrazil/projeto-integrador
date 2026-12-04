@@ -3,5 +3,5 @@ export type CardProps = {
   img: string;
   manufacturer: string;
   price: number;
-  id: number;
+  id: string;
 };

@@ -1,6 +1,7 @@
 import type { AxiosResponse } from 'axios';
-import type { Product } from '../home/types';
+
 import api from '../../services/api';
+import type { Product } from './types';
 
 export async function getApiDetailsProducts(
    id: string
