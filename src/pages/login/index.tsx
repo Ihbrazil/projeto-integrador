@@ -58,6 +58,7 @@ export default function Login() {
             <div>
                 <input
                     {...register('password')}
+                    type="password"
                     className="w-full border-2 h-[40px] px-2 rounded-md mt-3"
                     placeholder="Digite sua senha"
                 />
