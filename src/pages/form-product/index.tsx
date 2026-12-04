@@ -2,6 +2,7 @@ import AdminTemplate from '../../templates/admin-template';
 import { Controller, useForm } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useNavigate } from 'react-router-dom';
 
 import RichTextEditor from '../../components/rich-text-editor';
 
@@ -11,16 +12,25 @@ import { saveApiProduct } from './services';
 
 
 const schemaValidation = Yup.object().shape({
-  name: Yup.string().required('O campo nome é obrigatório'),
-  manufacturer: Yup.string().required('O campo fabricante é obrigatório'),
-  category: Yup.string().required('O campo categoria é obrigatório'),
-  price: Yup.string().required('O campo preço é obrigatório'),
-  url1: Yup.string().required('O campo URL1 é obrigatório'),
-  url2: Yup.string().required('O campo URL2 é obrigatório'),
-  description: Yup.string().required('O campo descrição é obrigatório'),
+  name: Yup.string().trim().required('Campo obrigatório'),
+  manufacturer: Yup.string().trim().required('Campo obrigatório'),
+  category: Yup.string().required('Campo obrigatório'),
+  price: Yup.string()
+    .required('Campo obrigatório')
+    .matches(/^\d+(?:[.,]\d+)?$/, 'Valor deve ser numérico'),
+  url1: Yup.string().trim().required('Campo obrigatório'),
+  url2: Yup.string().trim().required('Campo obrigatório'),
+  description: Yup.string()
+    .required('Campo obrigatório')
+    .test(
+      'description-required',
+      'Campo obrigatório',
+      (value) => Boolean(value.replace(/<[^>]*>/g, '').trim())
+    ),
 });
 
 export default function FormProduct() {
+  const navigate = useNavigate();
   const {token} = useAuthSessionStore();
 
   async function saveProduct(values: FormProduct) {
@@ -105,6 +115,7 @@ export default function FormProduct() {
               {...register('price')}
               className="w-full border-2 mt-2 h-[40px] px-2 rounded-md"
               placeholder="Preço"
+              inputMode="decimal"
             />
 
             {errors.price && (
@@ -175,7 +186,7 @@ export default function FormProduct() {
 
           <button
             type="button"
-            onClick={() => alert(false)}
+            onClick={() => navigate('/my-products')}
             className="bg-white text-primary border border-primary px-8 py-2 rounded-lg"
           >
             Cancelar

@@ -10,16 +10,17 @@ import type { RegisterForm } from './types';
 import { registerUser } from './services';
 
 const schemaValidation = Yup.object().shape({
-  name: Yup.string().required('O campo é obrigatório'),
+  name: Yup.string().trim().required('Campo obrigatório'),
   email: Yup.string()
+    .trim()
     .email('Digite um e-mail válido')
-    .required('O campo é obrigatório'),
-  phone: Yup.string().required('O campo é obrigatório'),
-  city: Yup.string().required('O campo é obrigatório'),
-  state: Yup.string().required('O campo é obrigatório'),
+    .required('Campo obrigatório'),
+  phone: Yup.string().trim().required('Campo obrigatório'),
+  city: Yup.string().trim().required('Campo obrigatório'),
+  state: Yup.string().trim().required('Campo obrigatório'),
   password: Yup.string()
-    .min(4, 'Senha precisa ter  4 caracteres')
-    .required('O campo é obrigatório'),
+    .min(6, 'Senha deve possuir pelo menos 6 caracteres')
+    .required('Campo obrigatório'),
 });
 
 export default function Register() {
@@ -101,6 +102,7 @@ export default function Register() {
             <div>
                 <input
                     {...register('password')}
+                    type="password"
                     className="w-full border-2 h-[40px] px-2 rounded-md mt-3"
                     placeholder="Digite sua senha"
                 />
