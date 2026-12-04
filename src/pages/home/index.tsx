@@ -1,5 +1,5 @@
 import UserTemplate from '../../templates/user-template';
-
+import { useAuthSessionStore } from '../../hooks/use-auth-session';
 import { LuGamepad2 } from "react-icons/lu";
 import { GiClothes } from "react-icons/gi";
 import { AiFillCar, AiOutlineGift, AiOutlineSync } from 'react-icons/ai';
@@ -58,7 +58,14 @@ const itemsCategory = [
 ];
 
 export default function Home() {
+  const { token } = useAuthSessionStore();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (token) {
+      navigate('/dashboard');
+    }
+  }, [token, navigate]);
 
   const [recentsProducts, setRecentsProducts] = useState<Product[]>([]);
   const [recommendedsProducts, setRecommendedsProducts] = useState<Product[]>([]);

@@ -1,14 +1,25 @@
 import type { PropsWithChildren } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import Footer from '../../components/footer/index.tsx';
-import HeaderAdmin from '../../components/header-admin/index.tsx';
+import HeaderAdmin from '../../components/header-admin';
+import { useAuthSessionStore } from '../../hooks/use-auth-session';
 
-type AuthTemplateProps = PropsWithChildren & {};
+type AdminTemplateProps = PropsWithChildren & {};
 
-export default function AuthTemplate(props: AuthTemplateProps) {
+export default function AdminTemplate(props: AdminTemplateProps) {
+  const { token } = useAuthSessionStore();
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!token) {
+      navigate('/');
+    }
+  }, [token, navigate]);
+  
   return (
     <div className="min-h-screen flex flex-col">
-        <div className="bg-primary flex justify-between p-2"></div>
-        
         <HeaderAdmin />
 
         <div className="flex flex-1 flex-col px-[10px] py-[20px] justify-center">
