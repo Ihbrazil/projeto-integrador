@@ -3,6 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 import RichTextEditor from '../../components/rich-text-editor';
 
@@ -37,9 +38,9 @@ export default function FormProduct() {
     
     try {
       await saveApiProduct( values, token);
-      alert('Produto cadastrado com sucesso');
+      toast.success('Produto cadastrado com sucesso');
     } catch (error) {
-      alert('Erro ao cadastrar produto');
+      toast.error('Erro ao cadastrar produto');
     }
   }
 

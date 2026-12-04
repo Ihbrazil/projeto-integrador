@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { getApiMyProducts } from './services';
 import { useAuthSessionStore } from '../../hooks/use-auth-session';
+import { toast } from 'react-toastify';
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
 
@@ -19,7 +20,7 @@ export default function UserProducts() {
       const response = await getApiMyProducts(token);
       setMyProducts(response.data);
     } catch (error) {
-      alert('Erro ao buscar produtos do usuário');
+      toast.error('Erro ao buscar produtos do usuário');
     }
   }
 

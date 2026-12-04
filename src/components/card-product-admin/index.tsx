@@ -9,6 +9,7 @@ import type { CardProps } from "./types";
 
 import Modal from "react-modal";
 import { useAuthSessionStore } from "../../hooks/use-auth-session";
+import { toast } from "react-toastify";
 
 const customStyles = {
   overlay: {
@@ -37,10 +38,10 @@ export default function CardProductAdmin( props: CardProps) {
       await removeApiProduct(props.id, token);
       const response = await getApiMyProducts(token);
       props.setMyProducts(response.data);
-      alert("Produto foi removido com sucesso");
+      toast.success("Produto foi removido com sucesso");
       setModalIsOpen(false);
     } catch (error) {
-      alert("Erro ao remover produto");
+      toast.error("Erro ao remover produto");
     }
   }
   

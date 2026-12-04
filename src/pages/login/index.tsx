@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import AuthTemplate from '../../templates/auth-template';
 import { auth } from './services';
 import { useAuthSessionStore } from '../../hooks/use-auth-session';
+import { toast } from 'react-toastify';
 
 type LoginForm = {
   email: string;
@@ -32,7 +33,7 @@ export default function Login() {
         setToken(response.data?.token);
         navigate("/dashboard");
     } catch (error) {
-        alert('Erro ao logar. Tente novamente.');
+        toast.error('Erro ao logar. Tente novamente.');
     }
   }
 

@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { toast } from 'react-toastify';
 
 import RichTextEditor from '../../components/rich-text-editor';
 
@@ -73,7 +74,7 @@ export default function FormProductEdit() {
         description: product.description,
       });
     } catch (error) {
-      alert('Erro ao buscar produto');
+      toast.error('Erro ao buscar produto');
     }
   }
 
@@ -87,11 +88,11 @@ export default function FormProductEdit() {
     try {
       await editApiProduct(values, token, id);
 
-      alert('Produto editado com sucesso');
+      toast.success('Produto editado com sucesso');
 
       navigate('/my-products');
     } catch (error) {
-      alert('Erro ao editar produto');
+      toast.error('Erro ao editar produto');
     }
   }
 

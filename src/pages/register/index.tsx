@@ -4,6 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import type { RegisterForm } from './types';
+import { toast } from 'react-toastify';
 
 
 
@@ -38,9 +39,9 @@ export default function Register() {
         const response = await registerUser(values);
         console.log(response.data);
         reset();
-        alert('Usuário cadastrado com sucesso');
+        toast.success('Usuário cadastrado com sucesso');
     } catch (error) {
-        alert('Não foi possível fazer login. Tente mais tarde.');
+        toast.error('Não foi possível cadastrar usuário. Tente mais tarde.');
     }
   }
 
