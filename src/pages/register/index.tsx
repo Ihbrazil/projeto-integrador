@@ -2,9 +2,10 @@ import AuthTemplate from '../../templates/auth-template';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
+import { InputMask } from '@react-input/mask';
 import { useNavigate } from 'react-router-dom';
 import type { RegisterForm } from './types';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 
 
@@ -16,7 +17,9 @@ const schemaValidation = Yup.object().shape({
     .trim()
     .email('Digite um e-mail válido')
     .required('Campo obrigatório'),
-  phone: Yup.string().trim().required('Campo obrigatório'),
+  phone: Yup.string()
+    .required('Campo obrigatório')
+    .matches(/^\(\d{2}\) \d{5}-\d{4}$/, 'Digite um telefone completo'),
   city: Yup.string().trim().required('Campo obrigatório'),
   state: Yup.string().trim().required('Campo obrigatório'),
   password: Yup.string()
@@ -48,7 +51,7 @@ export default function Register() {
   return (
     <AuthTemplate>
       <form
-            className="bg-gray-400 p-5 rounded-lg w-[400px] self-center"
+            className="bg-gray-400 p-5 rounded-lg w-full max-w-[400px] self-center"
             onSubmit={handleSubmit(createUser)}
         >
             <h1 className="text-center text-[25px] font-bold">Unybay</h1>
@@ -74,8 +77,11 @@ export default function Register() {
             </div>
 
             <div>
-                <input
+                <InputMask
                     {...register('phone')}
+                    mask="(__) _____-____"
+                    replacement={{ _: /\d/ }}
+                    type="tel"
                     className="w-full border-2 mt-2 h-[40px] px-2 rounded-md"
                     placeholder="Digite seu telefone"
                 />

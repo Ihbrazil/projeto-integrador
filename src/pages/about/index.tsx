@@ -258,7 +258,7 @@ export default function About() {
         <p className="text-lg mb-6 opacity-90">
           Junte-se a milhões de usuários e descubra uma nova forma de comprar e vender
         </p>
-        <div className="flex gap-4 justify-center">
+        <div className="flex flex-wrap gap-4 justify-center">
           <button className="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
             Cadastre-se como Comprador
           </button>

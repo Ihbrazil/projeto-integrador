@@ -1,99 +1,63 @@
-import React from "react";
-// import img_product from "../../assets/product.png";
-import { removeApiProduct } from "./services";
-import { getApiMyProducts } from "../../pages/user-products/services";
-import { useNavigate } from "react-router-dom";
-import { AiOutlineDelete, AiOutlineEdit } from "react-icons/ai";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AiOutlineDelete, AiOutlineEdit } from 'react-icons/ai';
+import { useAuthSessionStore } from '../../hooks/use-auth-session';
+import { useFavorites } from '../../hooks/use-favorites';
+import { getApiMyProducts } from '../../pages/user-products/services';
+import { confirmAction } from '../../utils/confirm-action';
+import { notifications } from '../../utils/notifications';
+import { removeApiProduct } from './services';
+import type { CardProps } from './types';
 
-import type { CardProps } from "./types";
-
-import Modal from "react-modal";
-import { useAuthSessionStore } from "../../hooks/use-auth-session";
-import { toast } from "react-toastify";
-
-const customStyles = {
-  overlay: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-  },
-  content: {
-    top: '50%',
-    left: '50%',
-    right: 'auto',
-    bottom: 'auto',
-    marginRight: '-50%',
-    transform: 'translate(-50%, -50%)',
-  },
-};
-
-Modal.setAppElement('#root');
-
-export default function CardProductAdmin( props: CardProps) {
-  const {token} = useAuthSessionStore();
-  const [modalIsOpen, setModalIsOpen] = React.useState(false);
-
+export default function CardProductAdmin(props: CardProps) {
+  const { token } = useAuthSessionStore();
+  const removeFavorite = useFavorites((state) => state.removeFavorite);
+  const [isRemoving, setIsRemoving] = useState(false);
   const navigate = useNavigate();
 
   async function removeProduct() {
+    if (isRemoving || !await confirmAction('Excluir Produto', 'Deseja realmente excluir este produto?')) return;
+
+    setIsRemoving(true);
     try {
       await removeApiProduct(props.id, token);
+      props.setMyProducts((products) => products.filter((product) => product._id !== props.id));
+      removeFavorite(props.id);
+      notifications.success('Produto removido com sucesso');
+    } catch {
+      notifications.error('Erro ao remover produto');
+      setIsRemoving(false);
+      return;
+    }
+
+    try {
       const response = await getApiMyProducts(token);
       props.setMyProducts(response.data);
-      toast.success("Produto foi removido com sucesso");
-      setModalIsOpen(false);
-    } catch (error) {
-      toast.error("Erro ao remover produto");
+    } catch {
+      notifications.error('Produto removido, mas não foi possível atualizar a lista.');
+    } finally {
+      setIsRemoving(false);
     }
   }
-  
+
   return (
-    <div>
-      <button
-        className="shadow-md rounded-md p-10 flex flex-col justify-center items-center">
-        <h1 className="text-center">{props.name}</h1>
-
-        <img src={props.img} className="w-[100px] mt-2" />
-
-        <div className="flex items-end flex-row">
-          <div>
-            <p className="w-full mt-3">{props.manufacturer}</p>
-            <p className="w-full text-[25px]">R$ {props.price}</p>
-          </div>
-
-          <div className="ml-2 flex flex-col gap-1">
-            <button onClick={() => navigate(`/form-product-edit/${props.id}`)}>
-              <AiOutlineEdit size={25} />
-            </button>
-
-            <button onClick={() => setModalIsOpen(true)}>
-              <AiOutlineDelete size={25} />
-            </button>
-
-          </div>
+    <article className="shadow-md rounded-md p-10 w-[260px] max-w-full flex flex-col justify-center items-center">
+      <h1 className="text-center">{props.name}</h1>
+      <img src={props.img} alt={props.name} className="w-[100px] mt-2" />
+      <div className="flex items-end flex-row">
+        <div>
+          <p className="w-full mt-3">{props.manufacturer}</p>
+          <p className="w-full text-[25px]">R$ {props.price}</p>
         </div>
-      </button>
-
-      <Modal
-        isOpen={modalIsOpen}
-        onRequestClose={() => setModalIsOpen(false)}
-        style={customStyles}
-      >
-        <h1 className="text-[20px] font-bold mb-2">Excluir Produto</h1>
-        <p className="mb-4">Deseja realmente excluir este produto?</p>
-        <div className="flex justify-end gap-4 mt-4">
-          <button
-            onClick={removeProduct}
-            className="bg-primary text-white px-8 py-2 rounded-lg"
-          >
-            Sim
+        <div className="ml-2 flex flex-col gap-1">
+          <button type="button" aria-label={`Editar ${props.name}`} onClick={() => navigate(`/form-product-edit/${props.id}`)}>
+            <AiOutlineEdit size={25} />
           </button>
-          <button
-            onClick={() => setModalIsOpen(false)}
-            className="bg-white text-primary border border-primary px-8 py-2 rounded-lg"
-          >
-            Não
+          <button type="button" aria-label={`Excluir ${props.name}`} disabled={isRemoving} onClick={removeProduct}>
+            <AiOutlineDelete size={25} />
           </button>
         </div>
-      </Modal>
-    </div>
+      </div>
+    </article>
   );
 }

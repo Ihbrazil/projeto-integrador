@@ -2,35 +2,19 @@ import { useEffect } from 'react';
 import AdminTemplate from '../../templates/admin-template';
 import { Controller, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 import RichTextEditor from '../../components/rich-text-editor';
+import PriceInput from '../../components/price-input';
 
 import type { FormProduct } from './types';
 import { useAuthSessionStore } from '../../hooks/use-auth-session';
 
 import { editApiProduct } from './services';
 import { getApiDetailsProducts } from '../details/services';
-
-const schemaValidation = Yup.object().shape({
-  name: Yup.string().trim().required('Campo obrigatório'),
-  manufacturer: Yup.string().trim().required('Campo obrigatório'),
-  category: Yup.string().required('Campo obrigatório'),
-  price: Yup.string()
-    .required('Campo obrigatório')
-    .matches(/^\d+(?:[.,]\d+)?$/, 'Valor deve ser numérico'),
-  url1: Yup.string().trim().required('Campo obrigatório'),
-  url2: Yup.string().trim().required('Campo obrigatório'),
-  description: Yup.string()
-    .required('Campo obrigatório')
-    .test(
-      'description-required',
-      'Campo obrigatório',
-      (value) => Boolean(value.replace(/<[^>]*>/g, '').trim())
-    ),
-});
+import { productSchema } from '../form-product/schema';
+import { useFavorites } from '../../hooks/use-favorites';
 
 export default function FormProductEdit() {
   const navigate = useNavigate();
@@ -38,6 +22,7 @@ export default function FormProductEdit() {
   const { id = '' } = useParams();
 
   const { token } = useAuthSessionStore();
+  const updateFavorite = useFavorites((state) => state.updateFavorite);
 
   const {
     register,
@@ -46,7 +31,7 @@ export default function FormProductEdit() {
     reset,
     formState: { errors },
   } = useForm<FormProduct>({
-    resolver: yupResolver(schemaValidation),
+    resolver: yupResolver(productSchema),
     defaultValues: {
       name: '',
       manufacturer: '',
@@ -74,7 +59,7 @@ export default function FormProductEdit() {
         description: product.description,
       });
     } catch (error) {
-      toast.error('Erro ao buscar produto');
+      toast.error('Erro ao buscar produto', { toastId: 'edit-product-load-error' });
     }
   }
 
@@ -87,6 +72,13 @@ export default function FormProductEdit() {
   async function saveProduct(values: FormProduct) {
     try {
       await editApiProduct(values, token, id);
+      updateFavorite({
+        id,
+        name: values.name,
+        manufacturer: values.manufacturer,
+        img: values.url1,
+        price: Number(values.price),
+      });
 
       toast.success('Produto editado com sucesso');
 
@@ -103,7 +95,7 @@ export default function FormProductEdit() {
           Editar Produto
         </h1>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <input
               {...register('name')}
@@ -133,7 +125,7 @@ export default function FormProductEdit() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <select
               {...register('category')}
@@ -156,12 +148,7 @@ export default function FormProductEdit() {
           </div>
 
           <div className="flex-1">
-            <input
-              {...register('price')}
-              className="w-full border-2 mt-2 h-[40px] px-2 rounded-md"
-              placeholder="Preço"
-              inputMode="decimal"
-            />
+            <PriceInput control={control} />
 
             {errors.price && (
               <span className="text-red-600">
@@ -171,7 +158,7 @@ export default function FormProductEdit() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <input
               {...register('url1')}

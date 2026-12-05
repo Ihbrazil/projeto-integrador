@@ -2,11 +2,11 @@ import CardProduct from '../../components/card-product';
 import UserTemplate from '../../templates/user-template';
 import { useParams } from 'react-router-dom';
 
-import { getApiProductsbyName } from './services';
+import { getApiProductsbyName, getApiProductsByCategory } from './services';
 import { useEffect, useState } from 'react';
 import type { Product } from '../home/types';
 import ListLoading from '../../components/list-loading';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 
 export default function SearchProducts() {
@@ -16,12 +16,17 @@ export default function SearchProducts() {
   const [isLoadingProducts, setIsLoadingProducts] = useState(false);
 
   const nameProduct = params?.product;
+  const category = params?.category;
 
   async function getProductsByName() {
     setIsLoadingProducts(true);
     try {
-      const response = await getApiProductsbyName(nameProduct ?? '');
-      setAllProducts(response.data);
+      if (category) {
+        setAllProducts(await getApiProductsByCategory(category));
+      } else {
+        const response = await getApiProductsbyName(nameProduct ?? '');
+        setAllProducts(response.data);
+      }
     } catch (error) {
       console.error('Erro ao buscar produtos por nome');
       toast.error('Erro ao buscar produtos por nome', { toastId: 'search-products-error' });
@@ -31,13 +36,13 @@ export default function SearchProducts() {
 
   useEffect(() => {
     getProductsByName();
-  }, []);
+  }, [nameProduct, category]);
   
   return (
     <UserTemplate>
-      <h1>Resultado da busca</h1>
+      <h1>{category ? `Categoria: ${category}` : 'Resultado da busca'}</h1>
       {isLoadingProducts && <ListLoading />}
-      <div className="grid grid-4 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 justify-items-center gap-y-4">
         {allProducts.map((product) => (
         <CardProduct
           id={product._id}

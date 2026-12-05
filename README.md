@@ -26,6 +26,7 @@ Aplicação Front-end desenvolvida com ReactJS e TypeScript como parte da discip
 - Rotas públicas e privadas
 - Controle de acesso por perfil
 - Tratamento de erros de requisição com notificações toast e indicadores de carregamento
+- Favoritos persistidos no navegador, máscaras de telefone e preço e confirmações de exclusão
 - Componentes e serviços reutilizáveis
 
 ## 🎯 Objetivo
@@ -53,6 +54,53 @@ cd projeto-integrador
 Instale as dependências:
 ```bash
 npm install
+```
+
+As bibliotecas utilizadas pelas funcionalidades adicionais também podem ser instaladas individualmente:
+```bash
+npm install react-icons @react-input/mask react-number-format react-toastify sweetalert2
+```
+
+`react-icons` e `react-toastify` já faziam parte do projeto. A máscara de telefone usa
+`@react-input/mask` em vez de `react-input-mask`: a última depende de `findDOMNode`,
+removido no React 19.
+
+## Favoritos, máscaras e notificações
+
+- **Favoritos:** clique no coração em um card e acesse `/favorites` pelo menu. Os favoritos
+  ficam no `localStorage` do navegador, não na conta nem no servidor. As abas do mesmo navegador
+  são sincronizadas; limpar os dados do navegador remove os favoritos. São armazenadas cópias
+  dos dados dos cards: alterações ou exclusões feitas em outro dispositivo não são sincronizadas
+  automaticamente. Edições e exclusões feitas neste navegador atualizam os favoritos locais.
+- **Telefone:** o cadastro exige 11 dígitos e envia o telefone formatado como
+  `(11) 98765-4321`, preservando o formato de texto do contrato existente.
+- **Preço:** os formulários exibem, por exemplo, `R$ 1.234,56`, enquanto o React Hook Form
+  mantém e envia a string numérica `1234.56`, sem símbolo ou separador de milhar, como no
+  contrato existente da API. O mesmo schema Yup é usado no cadastro e na edição.
+- **Notificações e confirmações:** as notificações usam o `ToastContainer` global e o helper
+  compartilhado; as confirmações de exclusão e saída usam SweetAlert2.
+
+Código completo e tipagens:
+- [`CardProduct` e `CardProps`](src/components/card-product/index.tsx) e
+  [`CardProps`](src/components/card-product/types.ts): card e dados dos favoritos.
+- [`useFavorites`](src/hooks/use-favorites.ts): persistência e sincronização entre abas.
+- [`Favorites`](src/pages/favorites/index.tsx) e [`App.tsx`](src/App.tsx): página e rota.
+- [`Register`](src/pages/register/index.tsx): máscara e validação de telefone.
+- [`PriceInput`](src/components/price-input/index.tsx), [`productSchema`](src/pages/form-product/schema.ts),
+  [`FormProduct`](src/pages/form-product/index.tsx) e
+  [`FormProductEdit`](src/pages/form-product-edit/index.tsx): máscara monetária e validação.
+- [`notifications`](src/utils/notifications.ts): helper tipado para mensagens.
+- [`confirmAction`](src/utils/confirm-action.ts) e
+  [`CardProductAdmin`](src/components/card-product-admin/index.tsx): confirmação e exclusão.
+
+Exemplos de uso dos helpers:
+```tsx
+notifications.success('Produto cadastrado com sucesso');
+notifications.error('Erro ao buscar produto', { toastId: 'product-load-error' });
+
+if (await confirmAction('Excluir Produto', 'Deseja realmente excluir este produto?')) {
+  // Execute a exclusão.
+}
 ```
 
 ## ▶️ Como Executar

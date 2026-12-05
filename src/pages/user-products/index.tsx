@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { getApiMyProducts } from './services';
 import { useAuthSessionStore } from '../../hooks/use-auth-session';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
 
@@ -20,7 +20,7 @@ export default function UserProducts() {
       const response = await getApiMyProducts(token);
       setMyProducts(response.data);
     } catch (error) {
-      toast.error('Erro ao buscar produtos do usuário');
+      toast.error('Erro ao buscar produtos do usuário', { toastId: 'user-products-error' });
     }
   }
 
@@ -30,8 +30,8 @@ export default function UserProducts() {
   
   return (
     <AdminTemplate>
-        <div className="flex justify-between items-center">
-            <h1>Anúncios</h1>
+        <div className="flex flex-wrap justify-between items-center gap-2">
+            <h1 className="text-[25px] mb-4">Meus Anúncios</h1>
 
             <button
               onClick={() => navigate("/form-product")}
@@ -40,7 +40,7 @@ export default function UserProducts() {
             </button>
         </div>
       
-      <div className="grid grid-4 lg-grid-cols-6 md-grid-cols-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 justify-items-center gap-4">
         {myProducts.map((product) => (
         <CardProductAdmin
           key={product._id}

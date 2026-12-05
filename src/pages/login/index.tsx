@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import AuthTemplate from '../../templates/auth-template';
 import { auth } from './services';
 import { useAuthSessionStore } from '../../hooks/use-auth-session';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 type LoginForm = {
   email: string;
@@ -40,7 +40,7 @@ export default function Login() {
   return (
     <AuthTemplate>
         <form
-            className="bg-gray-400 p-5 rounded-lg w-[400px] self-center"
+            className="bg-gray-400 p-5 rounded-lg w-full max-w-[400px] self-center"
             onSubmit={handleSubmit(logar)}
         >
             <h1 className="text-center text-[25px] font-bold">Unybay</h1>

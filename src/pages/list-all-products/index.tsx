@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { getApiAllProducts, getApiAllProductsOrdered } from './services';
 import type { Product } from './types';
 import ListLoading from '../../components/list-loading';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 export default function ListAllProducts() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
@@ -63,7 +63,7 @@ export default function ListAllProducts() {
         </p>
       </div>
       {(isLoadingRecents || isLoadingOrdered) && <ListLoading />}
-      <div className="grid grid-4 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 justify-items-center gap-y-4">
         {
           allProducts.map((product) => (
             <CardProduct

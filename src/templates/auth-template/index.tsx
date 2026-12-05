@@ -13,7 +13,7 @@ export default function AuthTemplate(props: AuthTemplateProps) {
             <div />
         </div>
 
-        <div className="flex flex-1 flex-col px-[10px] py-[20px] justify-center">
+        <div className="flex flex-1 flex-col px-4 py-[20px] justify-center">
             {props.children}
         </div>
 

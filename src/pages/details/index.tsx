@@ -14,7 +14,7 @@ import carosel3 from '../../assets/carousel-3.png';
 
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 export default function Details() {
 
@@ -39,8 +39,8 @@ export default function Details() {
   return (
     <UserTemplate>
       <p className="text-[30px]">{product.name}</p>
-      <div className=" flex mt-10 gap-10 justify-center">
-        <div className="w-[40%]">
+      <div className="flex flex-col md:flex-row mt-10 gap-6 md:gap-10 justify-center">
+        <div className="w-full md:w-[40%]">
           <Carousel showThumbs={false}>
             <div>
               <img src={product.url1} alt="Banner 1" />
@@ -51,7 +51,7 @@ export default function Details() {
           </Carousel>
         </div>
         <div>
-          <div className="shadow-sm bg-white px-10 py-2">
+          <div className="shadow-sm bg-white px-4 sm:px-10 py-2 break-words">
             <p>Informações do vendedor</p>
             <p>{`${product.user?.name || ''}`}</p>
             <p>
@@ -61,7 +61,7 @@ export default function Details() {
             <p>{`${product.user?.phone || ''}`}</p>
             
           </div>
-          <div className="shadow-sm mt-4 bg-white px-10 py-2">
+          <div className="shadow-sm mt-4 bg-white px-4 sm:px-10 py-2">
             <p className="text-[30px]">{formatPrice(product.price)}</p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function Details() {
       <h3 className="mt-10 text-[20px]">Detalhes do produto</h3>
 
       <div
-        className="mt-3"
+        className="mt-3 break-words [&_img]:max-w-full"
         dangerouslySetInnerHTML={{ __html: product.description }}
       ></div>
    </UserTemplate>

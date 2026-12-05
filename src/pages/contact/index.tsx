@@ -2,7 +2,7 @@ import UserTemplate from '../../templates/user-template';
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 type ContactForm = {
   name: string;

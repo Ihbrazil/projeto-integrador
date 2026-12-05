@@ -18,7 +18,7 @@ export default function UserTemplate(props: UserTemplateProps) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-        <div className="flex flex-1 flex-col px-[10%] py-[20px]">
+        <div className="flex flex-1 flex-col px-4 sm:px-[5%] lg:px-[10%] py-[20px]">
           {props.children}
         </div>
       <Footer />

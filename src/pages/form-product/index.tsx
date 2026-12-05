@@ -1,34 +1,16 @@
 import AdminTemplate from '../../templates/admin-template';
 import { Controller, useForm } from 'react-hook-form';
-import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 import RichTextEditor from '../../components/rich-text-editor';
+import PriceInput from '../../components/price-input';
 
 import type { FormProduct } from './types';
 import { useAuthSessionStore }  from '../../hooks/use-auth-session';
 import { saveApiProduct } from './services';
-
-
-const schemaValidation = Yup.object().shape({
-  name: Yup.string().trim().required('Campo obrigatório'),
-  manufacturer: Yup.string().trim().required('Campo obrigatório'),
-  category: Yup.string().required('Campo obrigatório'),
-  price: Yup.string()
-    .required('Campo obrigatório')
-    .matches(/^\d+(?:[.,]\d+)?$/, 'Valor deve ser numérico'),
-  url1: Yup.string().trim().required('Campo obrigatório'),
-  url2: Yup.string().trim().required('Campo obrigatório'),
-  description: Yup.string()
-    .required('Campo obrigatório')
-    .test(
-      'description-required',
-      'Campo obrigatório',
-      (value) => Boolean(value.replace(/<[^>]*>/g, '').trim())
-    ),
-});
+import { productSchema } from './schema';
 
 export default function FormProduct() {
   const navigate = useNavigate();
@@ -49,7 +31,7 @@ export default function FormProduct() {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormProduct>({ resolver: yupResolver(schemaValidation),
+  } = useForm<FormProduct>({ resolver: yupResolver(productSchema),
   });
 
   return (
@@ -59,7 +41,7 @@ export default function FormProduct() {
           Novo Produto
         </h1>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <input
               {...register('name')}
@@ -89,7 +71,7 @@ export default function FormProduct() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <select
               {...register('category')}
@@ -112,12 +94,7 @@ export default function FormProduct() {
           </div>
 
           <div className="flex-1">
-            <input
-              {...register('price')}
-              className="w-full border-2 mt-2 h-[40px] px-2 rounded-md"
-              placeholder="Preço"
-              inputMode="decimal"
-            />
+            <PriceInput control={control} />
 
             {errors.price && (
               <span className="text-red-600">
@@ -127,7 +104,7 @@ export default function FormProduct() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1">
             <input
               {...register('url1')}

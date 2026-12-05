@@ -17,7 +17,7 @@ import { getApiRecentsProducts, getApiRecommendedsProducts } from './services';
 import { useEffect, useState } from 'react';
 import type { Product } from './types';
 import ListLoading from '../../components/list-loading';
-import { toast } from 'react-toastify';
+import { notifications as toast } from '../../utils/notifications';
 
 const itemsCategory = [
   {
@@ -102,7 +102,7 @@ export default function Dashboard() {
 
   return (
     <AdminTemplate>
-      <div className="max-w-[70%] self-center">
+      <div className="w-full md:max-w-[70%] self-center">
         <Carousel showThumbs={false}>
           <div>
             <img src={carosel1} />
@@ -131,7 +131,7 @@ export default function Dashboard() {
 
       <h2 className="mt-[50px]">Itens recentes</h2>
       {isLoadingRecentsProducts && <ListLoading />}
-      <div className="flex flex-wrap">
+      <div className="flex flex-wrap justify-center sm:justify-start gap-y-4">
         {recentsProducts.map((product) => (
           <CardProduct
             key={product._id}
@@ -147,13 +147,13 @@ export default function Dashboard() {
         <p className="mt-4">Ver todos os produtos recentes</p>
       </Link>
 
-      <div className="bg-primary p-10 rounded-lg mt-[50px]">
+      <div className="bg-primary p-5 sm:p-10 rounded-lg mt-[50px]">
         <h2 className="text-white text-[20px] mb-5">Categorias</h2>
-        <div className="flex justify-between px-[10px]">
+        <div className="flex flex-wrap justify-center sm:justify-between gap-4 px-[10px]">
           {itemsCategory.map((category, index) => (
             <button
               key={index}
-              onClick={() => navigate("/products/search")}
+              onClick={() => navigate(`/products/category/${category.title}`)}
               className="flex flex-col justify-center items-center"
             >
               <div className="bg-white w-[80px] h-[80px] rounded-full flex justify-center items-center">
@@ -167,7 +167,7 @@ export default function Dashboard() {
 
       <h2 className="mt-[50px]">Anúncios</h2>
       {isLoadingRecommendedsProducts && <ListLoading />}
-      <div className="flex flex-wrap">
+      <div className="flex flex-wrap justify-center sm:justify-start gap-y-4">
         {recommendedsProducts.map((product) => (
           <CardProduct
             key={product._id}
